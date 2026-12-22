@@ -12,3 +12,6 @@
 - [Практическая работа № 1](./practice-01/README.md)
 - [Практическая работа № 2](./practice-02/README.md)
 - [Практическая работа № 5](./practice-05/README.md)
+- [Практическая работа № 10](./practice-10/README.md)
+- [Практическая работа № 11](./practice-11/README.md)
+- [Практическая работа № 12](./practice-12/README.md)
