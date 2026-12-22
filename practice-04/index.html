@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практика 04 - Задачи</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 20px auto; }
+        .task-card { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .is-completed { background-color: #e0ffe0; text-decoration: line-through; }
+        form { display: flex; gap: 10px; margin-bottom: 20px; }
+        .error-message { color: red; font-size: 0.8em; }
+        #task-summary { margin-bottom: 20px; font-weight: bold; }
+        #reset-btn { margin-bottom: 20px; background: #ffcccc; border: none; padding: 5px 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Список задач</h1>
+    
+    <button id="reset-btn">Сбросить сохранённые данные</button>
+
+    <form id="task-form">
+        <input type="number" id="task-id" placeholder="ID" required>
+        <input type="text" id="task-title" placeholder="Название" required>
+        <select id="task-priority">
+            <option value="low">Низкий</option>
+            <option value="medium" selected>Средний</option>
+            <option value="high">Высокий</option>
+        </select>
+        <button type="submit" id="submit-btn">Добавить</button>
+        <button type="button" id="cancel-btn" hidden>Отмена</button>
+    </form>
+    <div id="error-id" class="error-message"></div>
+    <div id="error-title" class="error-message"></div>
+
+    <div id="task-summary">
+        Всего: <span data-stat="total">0</span> | 
+        Выполнено: <span data-stat="completed">0</span> | 
+        Осталось: <span data-stat="pending">0</span> | 
+        Прогресс: <span data-stat="progress">0%</span> |
+        Показано: <span data-stat="visible">0</span>
+    </div>
+
+    <ul id="task-list"></ul>
+    <div id="task-empty" hidden></div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

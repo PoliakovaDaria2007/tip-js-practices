@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практика 06 - Задачи</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Список задач (ПР6)</h1>
+    
+    <div id="api-info" style="font-size: 0.8em; color: gray; margin-bottom: 10px;"></div>
+    
+    <button id="reset-btn">Сбросить сохранённые данные</button>
+    
+    <div id="filters" style="margin: 15px 0;">
+        <button data-filter="all" class="is-active" aria-pressed="true">Все</button>
+        <button data-filter="pending" aria-pressed="false">В работе</button>
+        <button data-filter="completed" aria-pressed="false">Выполненные</button>
+    </div>
+
+    <form id="task-form">
+        <input type="number" id="task-id" placeholder="ID" required>
+        <input type="text" id="task-title" placeholder="Название" required>
+        <select id="task-priority">
+            <option value="low">Низкий</option>
+            <option value="medium" selected>Средний</option>
+            <option value="high">Высокий</option>
+        </select>
+        <select id="task-category">
+            <option value="">Категория</option>
+        </select>
+        <button type="submit" id="submit-btn">Добавить</button>
+        <button type="button" id="cancel-btn" hidden>Отмена</button>
+    </form>
+
+    <div id="form-title" style="font-weight: bold; margin-top: 10px;">Добавление задачи</div>
+    <div id="error-id" class="error-message"></div>
+    <div id="error-title" class="error-message"></div>
+
+    <div id="task-summary" style="margin: 20px 0; font-weight: bold;">
+        Всего: <span data-stat="total">0</span> | 
+        Выполнено: <span data-stat="completed">0</span> | 
+        Осталось: <span data-stat="pending">0</span> | 
+        Прогресс: <span data-stat="progress">0%</span> |
+        Показано: <span data-stat="visible">0</span>
+    </div>
+
+    <ul id="task-list"></ul>
+    <div id="task-empty" hidden></div>
+    <div id="status-area" role="status" aria-live="polite" style="margin-top: 20px; padding: 10px;"></div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

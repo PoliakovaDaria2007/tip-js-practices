@@ -14,6 +14,19 @@ export function isValidTaskList(tasks) {
     return true;
 }
 
+export function saveTasks(storage, key, tasks) {
+    if (!isValidTaskList(tasks)) {
+        return { ok: false, error: "Попытка сохранить некорректные данные" };
+    }
+    try {
+        const wrapper = { version: 1, tasks: tasks };
+        storage.setItem(key, JSON.stringify(wrapper));
+        return { ok: true, error: null };
+    } catch (e) {
+        return { ok: false, error: "Ошибка записи" };
+    }
+}
+
 export function loadTasks(storage, key, fallbackTasks) {
     const fallbackCopy = JSON.parse(JSON.stringify(fallbackTasks));
     try {
@@ -28,19 +41,6 @@ export function loadTasks(storage, key, fallbackTasks) {
         return { tasks: fallbackCopy, source: "initial", error: "Неверный формат данных" };
     } catch (e) {
         return { tasks: fallbackCopy, source: "initial", error: "Ошибка чтения данных" };
-    }
-}
-
-export function saveTasks(storage, key, tasks) {
-    if (!isValidTaskList(tasks)) {
-        return { ok: false, error: "Попытка сохранить некорректные данные" };
-    }
-    try {
-        const wrapper = { version: 1, tasks: tasks };
-        storage.setItem(key, JSON.stringify(wrapper));
-        return { ok: true, error: null };
-    } catch (e) {
-        return { ok: false, error: "Ошибка записи" };
     }
 }
 

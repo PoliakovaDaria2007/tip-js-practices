@@ -31,20 +31,21 @@ export function createTaskApi(client) {
         return result;
     }
 
-    // Задание 6: Получение задач с фильтрами
+    // Получение задач с фильтрами (исправлено под ваш сервер)
     async function getTasks(filters = {}) {
         const normalized = normalizeFilters(filters);
         const res = await client.requestJson("/tasks", { query: normalized });
         
         if (!res.ok) return res;
 
-        // Проверка структуры ответа
-        if (!res.data || !Array.isArray(res.data.tasks) || !res.data.meta) {
-            return { ok: false, kind: "invalid-response", message: "Неверная структура ответа" };
+        // ВАЖНО: Ваш сервер возвращает массив задач напрямую в поле data
+        if (!res.data || !Array.isArray(res.data)) {
+            return { ok: false, kind: "invalid-response", message: "Неверная структура: data не массив" };
         }
 
-        const tasks = res.data.tasks;
-        const meta = res.data.meta;
+        const tasks = res.data;
+        // Метаданные можно взять из ответа, если они есть, иначе сформировать на лету
+        const meta = res.meta || { total: tasks.length };
 
         // Проверка каждой задачи
         for (const task of tasks) {
@@ -59,15 +60,10 @@ export function createTaskApi(client) {
             return { ok: false, kind: "invalid-response", message: "Дублирование id в задачах" };
         }
 
-        // Сверка meta.total с длиной
-        if (meta.total !== undefined && meta.total !== tasks.length) {
-            return { ok: false, kind: "invalid-response", message: "meta.total не совпадает с длиной" };
-        }
-
         return { ok: true, tasks, meta };
     }
 
-    // Задание 6: Получение задачи по ID
+    // Получение задачи по ID
     async function getTaskById(id) {
         const res = await client.requestJson(`/tasks/${id}`);
         if (!res.ok) return res;
@@ -78,16 +74,17 @@ export function createTaskApi(client) {
         return { ok: true, task: res.data };
     }
 
-    // Задание 6: Получение категорий
+    // Получение категорий (исправлено под ваш сервер)
     async function getCategories() {
         const res = await client.requestJson("/categories");
         if (!res.ok) return res;
 
-        if (!res.data || !Array.isArray(res.data.categories)) {
-            return { ok: false, kind: "invalid-response", message: "Неверная структура категорий" };
+        // Ваш сервер возвращает массив категорий напрямую в поле data
+        if (!res.data || !Array.isArray(res.data)) {
+            return { ok: false, kind: "invalid-response", message: "Неверная структура: data не массив" };
         }
 
-        const categories = res.data.categories;
+        const categories = res.data;
         for (const cat of categories) {
             if (!isValidCategory(cat)) {
                 return { ok: false, kind: "invalid-response", message: "Неверная схема категории" };
@@ -103,9 +100,8 @@ export function createTaskApi(client) {
         return { ok: true, categories };
     }
 
-    // Задание 7: Параллельная загрузка
+    // Параллельная загрузка
     async function loadInitialData(filters) {
-        // Запускаем оба запроса параллельно
         const [tasksRes, catsRes] = await Promise.all([
             getTasks(filters),
             getCategories()
